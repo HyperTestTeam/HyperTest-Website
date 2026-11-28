@@ -1,0 +1,739 @@
+
+/* =========================================
+   HYPERTEST - SERVICES PAGE
+   WHITE & CYAN PROFESSIONAL THEME
+   FULL WIDTH + CYAN CARDS
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+
+/* =========================================
+   PAGE RESET
+========================================= */
+
+.services-page {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+
+  background: #ffffff;
+  color: #0b1735;
+
+  font-family: "DM Sans", Arial, sans-serif;
+  overflow-x: clip;
+}
+
+.services-page *,
+.services-page *::before,
+.services-page *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HEADER / NAVBAR
+========================================= */
+
+.services-page .topbar {
+  width: 100%;
+  height: 105px;
+  padding: 10px 5%;
+
+  background: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  position: relative;
+  z-index: 1000;
+
+  border-bottom: 1px solid #e8eef5;
+  box-shadow: 0 3px 15px rgba(15, 40, 70, 0.04);
+}
+
+/* LOGO */
+
+.services-page .logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.services-page .logo a {
+  display: flex;
+  align-items: center;
+}
+
+.services-page .logo img {
+  width: 133px;
+  height: 80px;
+  object-fit: contain;
+  display: block;
+}
+
+/* NAVIGATION LINKS */
+
+.services-page .nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 32px;
+}
+
+.services-page .nav-links a {
+  color: #0b1735;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+.services-page .nav-links a:not(.get-started):hover {
+  color: #20c5d2;
+}
+
+/* GET STARTED BUTTON */
+
+.services-page .nav-links .get-started {
+  width: 184px;
+  height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(110deg, #00abc4, #32d2e5);
+  color: #ffffff;
+
+  border-radius: 8px;
+
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+
+  transition: all 0.3s ease;
+}
+
+.services-page .nav-links .get-started:hover {
+  background: #087fa5;
+  transform: translateY(-2px);
+}
+
+/* MOBILE MENU BUTTON */
+
+.services-page .menu-toggle {
+  display: none;
+
+  background: transparent;
+  border: none;
+
+  color: #0b1735;
+  font-size: 28px;
+
+  cursor: pointer;
+}
+
+/* =========================================
+   SERVICES HERO - FULL WIDTH
+========================================= */
+
+.services-page .services-hero {
+  width: 100vw;
+  max-width: none;
+
+  position: relative;
+  left: 50%;
+
+  margin-left: -50vw;
+  margin-right: -50vw;
+
+  min-height: 520px;
+  height: 520px;
+
+  padding: 90px 7%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  background:
+    linear-gradient(
+      rgba(3, 13, 28, 0.45),
+      rgba(3, 13, 28, 0.60)
+    ),
+    url("/services.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+}
+
+.services-page .services-hero h1 {
+  max-width: 950px;
+
+  margin: 0 0 22px;
+
+  color: #ffffff;
+
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(36px, 4.5vw, 58px);
+  font-weight: 800;
+
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.services-page .services-hero p {
+  max-width: 780px;
+
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   MAIN SERVICES SECTION
+========================================= */
+
+.services-page .services-main {
+  width: 100%;
+
+  padding: 55px 4% 65px;
+
+  background: #ffffff;
+}
+
+.services-page .services-box {
+  width: 100%;
+  max-width: 1450px;
+
+  margin: 0 auto;
+}
+
+/* =========================================
+   SERVICES GRID - 4 CARDS
+========================================= */
+
+.services-page .services-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 24px;
+
+  width: 100%;
+}
+
+/* =========================================
+   SERVICE CARD - ALL 1, 2, 3, 4 CYAN THEME
+========================================= */
+
+.services-page .service-card {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #f0fbff;
+
+  border: 1px solid #d5edf5;
+  border-radius: 17px;
+
+  overflow: hidden;
+
+  box-shadow: 0 5px 18px rgba(0, 171, 196, 0.05);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* CARD 1 */
+
+.services-page .service-card:nth-child(1) {
+  background: #f0fbff;
+  border-color: #d5edf5;
+}
+
+/* CARD 2 */
+
+.services-page .service-card:nth-child(2) {
+  background: #e8faff;
+  border-color: #cceef5;
+}
+
+/* CARD 3 */
+
+.services-page .service-card:nth-child(3) {
+  background: #e8faff;
+  border-color: #cceef5;
+}
+
+/* CARD 4 */
+
+.services-page .service-card:nth-child(4) {
+  background: #f0fbff;
+  border-color: #d5edf5;
+}
+
+/* CARD HOVER */
+
+.services-page .service-card:hover {
+  transform: translateY(-6px);
+
+  background: #ffffff;
+
+  border-color: #20c5d2;
+
+  box-shadow: 0 15px 32px rgba(0, 171, 196, 0.13);
+}
+
+/* =========================================
+   CARD IMAGE
+========================================= */
+
+.services-page .service-card > img,
+.services-page .service-image-wrapper img {
+  width: 100%;
+  height: 250px;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition: transform 0.5s ease;
+}
+
+.services-page .service-image-wrapper {
+  width: 100%;
+  height: 250px;
+
+  overflow: hidden;
+}
+
+.services-page .service-image-wrapper img {
+  height: 100%;
+}
+
+.services-page .service-card:hover > img,
+.services-page .service-card:hover .service-image-wrapper img {
+  transform: scale(1.04);
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.services-page .service-content {
+  padding: 30px;
+
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* CARD TITLE */
+
+.services-page .service-content h3 {
+  margin: 0 0 12px;
+
+  color: #0b1735;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+
+  line-height: 1.4;
+}
+
+/* CARD DESCRIPTION */
+
+.services-page .service-content p {
+  margin: 0 0 20px;
+
+  color: #58677e;
+
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   SERVICE POINTS
+========================================= */
+
+.services-page .service-content ul {
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+/* LIST ITEM */
+
+.services-page .service-content li {
+  position: relative;
+
+  margin-bottom: 12px;
+  padding-left: 30px;
+
+  color: #33445c;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* CYAN CHECK MARKS */
+
+.services-page .service-content li::before {
+  content: "✓";
+
+  position: absolute;
+  left: 0;
+  top: 1px;
+
+  width: 20px;
+  height: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #dff8fc;
+  color: #00abc4;
+
+  border: 1px solid #c9eef5;
+  border-radius: 50%;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* =========================================
+   TALK TO US BUTTON
+========================================= */
+
+.services-page .services-footer {
+  display: flex;
+  justify-content: center;
+
+  margin-top: 40px;
+}
+
+.services-page .services-footer a {
+  min-width: 190px;
+
+  padding: 16px 28px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, #20c5d2, #0da9bd);
+
+  color: #ffffff;
+
+  border-radius: 10px;
+
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+
+  box-shadow: 0 8px 20px rgba(32, 197, 210, 0.18);
+
+  transition: all 0.3s ease;
+}
+
+.services-page .services-footer a:hover {
+  background: #087fa5;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 12px 25px rgba(32, 197, 210, 0.25);
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+  .services-page .topbar {
+    padding: 10px 4%;
+  }
+
+  .services-page .nav-links {
+    gap: 20px;
+  }
+
+  .services-page .nav-links a {
+    font-size: 14px;
+  }
+
+  .services-page .nav-links .get-started {
+    width: 150px;
+    height: 52px;
+    font-size: 13px;
+  }
+
+  .services-page .services-main {
+    padding: 45px 4%;
+  }
+
+  .services-page .services-box {
+    max-width: 100%;
+  }
+
+  .services-page .services-grid {
+    gap: 18px;
+  }
+
+  .services-page .service-content {
+    padding: 22px;
+  }
+
+  .services-page .service-content h3 {
+    font-size: 20px;
+  }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+
+  /* HEADER */
+
+  .services-page .topbar {
+    height: 78px;
+    padding: 8px 5%;
+  }
+
+  .services-page .logo img {
+    width: 115px;
+    height: 60px;
+  }
+
+  .services-page .menu-toggle {
+    display: block;
+    z-index: 1002;
+  }
+
+  /* MOBILE NAVIGATION */
+
+  .services-page .nav-links {
+    position: absolute;
+    top: 78px;
+    left: 0;
+
+    width: 100%;
+
+    padding: 25px 5%;
+
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 0;
+
+    background: #ffffff;
+
+    border-top: 1px solid #e8eef5;
+
+    box-shadow: 0 12px 25px rgba(15, 40, 70, 0.08);
+  }
+
+  .services-page .nav-links.active {
+    display: flex;
+  }
+
+  .services-page .nav-links a {
+    width: 100%;
+
+    padding: 15px 5px;
+
+    font-size: 15px;
+
+    color: #0b1735;
+
+    border-bottom: 1px solid #edf2f7;
+  }
+
+  .services-page .nav-links .get-started {
+    width: 100%;
+    height: 48px;
+
+    margin-top: 15px;
+
+    border: none;
+    color: #ffffff;
+  }
+
+  /* HERO */
+
+  .services-page .services-hero {
+    width: 100vw;
+
+    left: 50%;
+
+    margin-left: -50vw;
+    margin-right: -50vw;
+
+    min-height: 370px;
+    height: 370px;
+
+    padding: 70px 6%;
+
+    background-position: center;
+  }
+
+  .services-page .services-hero h1 {
+    font-size: 32px;
+    letter-spacing: -0.7px;
+  }
+
+  .services-page .services-hero p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* SERVICES MAIN */
+
+  .services-page .services-main {
+    padding: 35px 5%;
+  }
+
+  .services-page .services-box {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* GRID */
+
+  .services-page .services-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* CARD IMAGE */
+
+  .services-page .service-card > img,
+  .services-page .service-image-wrapper {
+    height: 220px;
+  }
+
+  .services-page .service-image-wrapper img {
+    height: 100%;
+  }
+
+  /* CARD CONTENT */
+
+  .services-page .service-content {
+    padding: 22px;
+  }
+
+  .services-page .service-content h3 {
+    font-size: 20px;
+  }
+
+  .services-page .service-content p {
+    font-size: 14px;
+  }
+
+  .services-page .service-content li {
+    font-size: 13px;
+  }
+
+  /* FOOTER BUTTON */
+
+  .services-page .services-footer {
+    margin-top: 30px;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .services-page .services-hero h1 {
+    font-size: 28px;
+  }
+
+  .services-page .services-box {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .services-page .service-content {
+    padding: 17px;
+  }
+
+  .services-page .service-card > img,
+  .services-page .service-image-wrapper {
+    height: 180px;
+  }
+
+  .services-page .service-image-wrapper img {
+    height: 100%;
+  }
+
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .services-page *,
+  .services-page *::before,
+  .services-page *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+}
+
+/* =========================================
+   FULL WIDTH SIDE GAP FIX
+========================================= */
+
+.services-page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+  overflow-x: clip;
+}
+
+.services-page .services-hero {
+  width: 100vw;
+  max-width: none;
+
+  position: relative;
+  left: 50%;
+
+  margin-left: -50vw;
+  margin-right: -50vw;
+}

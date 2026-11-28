@@ -1,0 +1,11 @@
+node_modules/
+myvenv/
+venv/
+env/
+__pycache__/
+*.pyc
+.env
+dist/
+build/
+backend/media/
+backend/careers/resumes/

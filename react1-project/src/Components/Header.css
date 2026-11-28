@@ -1,0 +1,268 @@
+
+/* =========================================
+   HYPERTESTINC HEADER
+   CYAN + WHITE PROFESSIONAL THEME
+========================================= */
+
+.hyper-header {
+  width: 100%;
+  height: 90px;
+  padding: 0 5%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #ffffff;
+  border-bottom: 1px solid #e5f3f8;
+  box-shadow: 0 4px 18px rgba(0, 160, 200, 0.05);
+
+  position: relative;
+  z-index: 1000;
+
+  box-sizing: border-box;
+  font-family: "DM Sans", Arial, sans-serif;
+}
+
+.hyper-header * {
+  box-sizing: border-box;
+}
+
+/* LOGO */
+
+.header-logo {
+  display: flex;
+  align-items: center;
+}
+
+.header-logo a {
+  display: flex;
+  align-items: center;
+}
+
+.header-logo img {
+  width: 220px;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* NAVIGATION */
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.header-nav > a {
+  position: relative;
+
+  color: #14283b;
+  font-size: 15px;
+  font-weight: 600;
+
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+/* NAV HOVER */
+
+.header-nav > a:not(.header-contact-btn)::after {
+  content: "";
+  position: absolute;
+
+  left: 0;
+  bottom: -8px;
+
+  width: 0;
+  height: 2px;
+
+  background: #08bfe4;
+  transition: width 0.3s ease;
+}
+
+.header-nav > a:not(.header-contact-btn):hover::after {
+  width: 100%;
+}
+
+.header-nav > a:hover {
+  color: #08bfe4;
+}
+
+/* ACTIVE LINK */
+
+.header-nav > a.active-link {
+  color: #08bfe4;
+}
+
+.header-nav > a.active-link::after {
+  width: 100%;
+}
+
+/* CONTACT BUTTON */
+
+.header-nav .header-contact-btn {
+  padding: 13px 23px;
+
+  color: #ffffff;
+  background: #08bfe4;
+
+  border: 1px solid #08bfe4;
+  border-radius: 8px;
+
+  transition: all 0.3s ease;
+}
+
+.header-nav .header-contact-btn:hover {
+  color: #08bfe4;
+  background: #ffffff;
+
+  box-shadow: 0 5px 18px rgba(8, 191, 228, 0.15);
+  transform: translateY(-2px);
+}
+
+/* MENU BUTTON */
+
+.menu-toggle {
+  display: none;
+
+  background: transparent;
+  border: none;
+
+  color: #08bfe4;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .hyper-header {
+    padding: 0 4%;
+    height: 80px;
+  }
+
+  .header-logo img {
+    width: 180px;
+  }
+
+  .header-nav {
+    gap: 20px;
+  }
+
+  .header-nav > a {
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+  .hyper-header {
+    height: 75px;
+    padding: 0 5%;
+  }
+
+  .header-logo img {
+    width: 170px;
+  }
+
+  .menu-toggle {
+    display: block;
+    position: relative;
+    z-index: 1003;
+  }
+
+  /* NAV MENU CLOSED */
+
+  .header-nav {
+    display: none;
+  }
+
+  /* NAV MENU OPEN */
+
+  .header-nav.active {
+    display: flex;
+
+    position: fixed;
+
+    top: 75px;
+    left: 0;
+    right: 0;
+
+    width: 100%;
+    max-width: 100%;
+
+    height: auto;
+    max-height: calc(100dvh - 75px);
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    background: #ffffff;
+
+    padding: 25px 6%;
+
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+
+    border-top: 1px solid #e5f3f8;
+
+    z-index: 1002;
+  }
+
+  .header-nav > a {
+    font-size: 16px;
+  }
+
+  .header-nav .header-contact-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* BACKGROUND OVERLAY */
+
+  .hyper-header::after {
+    content: "";
+    display: none;
+  }
+
+  .hyper-header:has(.header-nav.active)::after {
+    display: block;
+
+    position: fixed;
+
+    top: 75px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: calc(100dvh - 75px);
+
+    background: rgba(8, 25, 40, 0.35);
+
+    z-index: 1001;
+
+    touch-action: none;
+    overscroll-behavior: none;
+  }
+
+  /* PREVENT HORIZONTAL OVERFLOW */
+
+  .hyper-header,
+  .header-nav.active {
+    box-sizing: border-box;
+  }
+}
