@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import { useState } from "react";
 import "./Contact.css";
 
 function Contact() {
@@ -121,7 +121,7 @@ function Contact() {
           result.error || "Unable to submit your message."
         );
       }
-    } catch (error) {
+    } catch {
       setFormMessage(
         "Unable to connect to the backend. Please try again."
       );

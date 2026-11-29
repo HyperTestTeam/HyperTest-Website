@@ -640,7 +640,7 @@ select {
 }
 
 /* =====================================
-   HOMEPAGE SERVICES - BRIGHT IMAGE + CYAN/WHITE CARDS
+   HOMEPAGE SERVICES - BRIGHT BACKGROUND + CYAN/WHITE CARDS
 ===================================== */
 
 .services {
@@ -650,17 +650,9 @@ select {
   padding: 90px 0;
   overflow: hidden;
   color: var(--ink);
-
-  /* Place services-bg.jpg inside the public folder */
-  background-image:
-    linear-gradient(
-      rgba(236, 250, 252, 0.18),
-      rgba(236, 250, 252, 0.18)
-    ),
-    url("/services-bg.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background:
+    radial-gradient(circle at top right, rgba(32, 197, 210, 0.12), transparent 45%),
+    linear-gradient(180deg, #EAF5F7 0%, #F5FAFC 100%);
 }
 
 .services .section-head {

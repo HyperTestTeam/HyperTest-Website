@@ -1,11 +1,17 @@
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "./Header.css";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const [prevPathname, setPrevPathname] = useState(location.pathname);
+
+  if (prevPathname !== location.pathname) {
+    setPrevPathname(location.pathname);
+    setMenuOpen(false);
+  }
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -53,11 +59,6 @@ useEffect(() => {
     window.scrollTo(0, scrollPosition);
   };
 }, [menuOpen]);
-
-  // CLOSE MENU WHEN ROUTE CHANGES
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [location.pathname]);
 
   // ACTIVE LINK CHECK
   const isActive = (path) => location.pathname === path;
