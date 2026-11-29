@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./Chatbot.css";
+import "./chatbot.css";
 
 function Chatbot() {
   const navigate = useNavigate();
