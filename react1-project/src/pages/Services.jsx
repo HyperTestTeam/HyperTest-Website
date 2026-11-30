@@ -1,4 +1,4 @@
-
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Services.css";
 import "../App.css";
@@ -59,6 +59,12 @@ const services = [
 ];
 
 function Services() {
+  const [activeCard, setActiveCard] = useState(null);
+
+  const toggleCard = (index) => {
+    setActiveCard((current) => (current === index ? null : index));
+  };
+
   return (
     <div className="services-page">
 
@@ -88,28 +94,43 @@ function Services() {
 
             {services.map((service, index) => (
 
-              <div className="service-card" key={index}>
+              <article
+                className={`service-card${activeCard === index ? " is-active" : ""}`}
+                key={index}
+                tabIndex="0"
+                role="button"
+                aria-expanded={activeCard === index}
+                aria-label={`${service.title} - ${activeCard === index ? "Hide" : "Show"} details`}
+                onClick={() => toggleCard(index)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    toggleCard(index);
+                  }
+                }}
+              >
 
-                <img
-                  src={service.image}
-                  alt={service.title}
-                />
+                <img src={service.image} alt={service.title} />
+
+                <div className="service-card-shade" aria-hidden="true" />
+
+                <div className="service-teaser">
+                  <span className="service-index">0{index + 1} / 04</span>
+                  <span className="service-discover">EXPLORE SERVICE <span>↗</span></span>
+                </div>
 
                 <div className="service-content">
-
+                  <span className="service-eyebrow">HYPERTEST / {["INTELLIGENCE","COMMERCE","STRATEGY","PEOPLE"][index]}</span>
                   <h3>{service.title}</h3>
-
                   <p>{service.description}</p>
-
                   <ul>
                     {service.points.map((point, i) => (
                       <li key={i}>{point}</li>
                     ))}
                   </ul>
-
                 </div>
 
-              </div>
+              </article>
 
             ))}
 

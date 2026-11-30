@@ -1,4 +1,3 @@
-
 /* =========================================
    HYPERTEST - SERVICES PAGE
    WHITE & CYAN PROFESSIONAL THEME
@@ -736,4 +735,285 @@
 
   margin-left: -50vw;
   margin-right: -50vw;
+}
+
+/* === INTERACTIVE SERVICE SHOWCASE REDESIGN === */
+.services-page .services-grid { gap: 26px; }
+.services-page .service-card {
+  position: relative; min-height: 480px; aspect-ratio: 1.22 / 1;
+  display: block; border-radius: 22px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.22); background: #08172b;
+  box-shadow: 0 14px 36px rgba(6,26,48,.10);
+  isolation: isolate; cursor: pointer;
+  transition: transform .45s cubic-bezier(.2,.75,.25,1), box-shadow .45s ease, border-color .4s ease;
+}
+.services-page .service-card > img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  transform:scale(1.02); transition: transform .9s cubic-bezier(.2,.75,.25,1), filter .6s ease;
+}
+.services-page .service-card-shade {
+  position:absolute; inset:0; z-index:1;
+  background:linear-gradient(180deg,rgba(3,13,28,.08) 10%,rgba(3,13,28,.35) 48%,rgba(3,13,28,.88) 100%);
+  transition:background .5s ease;
+}
+.services-page .service-teaser {
+  position:absolute; inset:0; z-index:2; display:flex; flex-direction:column;
+  justify-content:space-between; padding:26px; color:#fff;
+  transition:opacity .35s ease, transform .45s ease;
+}
+.services-page .service-index {font-size:12px;letter-spacing:2px;font-weight:700;color:#b7f3ff;}
+.services-page .service-discover {font-size:12px;letter-spacing:1.7px;font-weight:800;display:flex;align-items:center;gap:12px;}
+.services-page .service-discover span {width:35px;height:35px;border:1px solid rgba(255,255,255,.65);border-radius:50%;display:grid;place-items:center;font-size:18px;transition:transform .3s ease,background .3s ease;}
+.services-page .service-content {
+  position:absolute; z-index:3; inset:0; padding:30px; color:#fff;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  background:linear-gradient(180deg,rgba(5,17,32,.12),rgba(5,17,32,.90));
+  opacity:0; transform:translateY(24px); visibility:hidden;
+  transition:opacity .45s ease,transform .55s cubic-bezier(.2,.75,.25,1),visibility .45s;
+}
+.services-page .service-content h3 {color:#fff;font-size:clamp(22px,2.3vw,30px);line-height:1.22;margin:8px 0 12px;}
+.services-page .service-content p {color:rgba(255,255,255,.84);font-size:14px;line-height:1.65;margin-bottom:16px;}
+.services-page .service-eyebrow {color:#77e9f5;font-size:10px;font-weight:800;letter-spacing:2px;}
+.services-page .service-content ul {display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;}
+.services-page .service-content li {color:#f1f8ff;font-size:12px;line-height:1.45;margin:0;padding-left:22px;}
+.services-page .service-content li::before {width:16px;height:16px;top:0;background:rgba(31,205,222,.15);border-color:rgba(111,231,243,.45);color:#7deaf6;font-size:10px;}
+.services-page .service-card:hover,
+.services-page .service-card:focus-visible {transform:translateY(-7px);border-color:#52d7e8;box-shadow:0 24px 55px rgba(0,155,190,.22);}
+.services-page .service-card:hover > img,
+.services-page .service-card:focus-visible > img {transform:scale(1.10);filter:saturate(1.12);}
+.services-page .service-card:hover .service-content,
+.services-page .service-card:focus-visible .service-content {opacity:1;transform:translateY(0);visibility:visible;}
+.services-page .service-card:hover .service-teaser,
+.services-page .service-card:focus-visible .service-teaser {opacity:0;transform:translateY(-12px);}
+.services-page .service-card:hover .service-discover span {transform:rotate(45deg);background:rgba(32,197,210,.25);}
+.services-page .service-card:focus-visible {outline:3px solid #22c8db;outline-offset:4px;}
+@media(max-width:900px){
+ .services-page .service-card {min-height:440px;}
+ .services-page .service-content {padding:24px;}
+}
+@media(max-width:650px){
+ .services-page .services-grid {grid-template-columns:1fr;gap:18px;}
+ .services-page .service-card {aspect-ratio:auto;min-height:420px;}
+ .services-page .service-content ul {grid-template-columns:1fr 1fr;}
+ /* Touch screens: show details when card receives focus/tap; teaser remains a clear entry cue. */
+ .services-page .service-card:active .service-content {opacity:1;transform:none;visibility:visible;}
+ .services-page .service-card:active .service-teaser {opacity:0;}
+}
+@media(max-width:420px){
+ .services-page .service-card {min-height:450px;}
+ .services-page .service-content {padding:20px;}
+ .services-page .service-content ul {grid-template-columns:1fr;}
+}
+
+
+/* =========================================
+   REFINED SERVICE CARD DETAILS
+   Darker cyan eyebrow + geometric feature markers
+========================================= */
+
+.services-page .service-content {
+  padding: 32px;
+}
+
+.services-page .service-content .service-eyebrow {
+  color: #08758b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  margin-bottom: 12px;
+}
+
+.services-page .service-content li {
+  margin-bottom: 14px;
+  padding-left: 32px;
+  color: #172f49;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.services-page .service-content li::before {
+  content: "◆";
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  background: transparent;
+  color: #087f98;
+  border: 0;
+  border-radius: 0;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 20px;
+}
+
+.services-page .service-content h3 {
+  margin-bottom: 14px;
+}
+
+.services-page .service-content p {
+  margin-bottom: 24px;
+  color: #465b73;
+  font-size: 15.5px;
+  line-height: 1.85;
+}
+
+@media (max-width: 900px) {
+  .services-page .service-content {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 650px) {
+  .services-page .service-content {
+    padding: 23px;
+  }
+
+  .services-page .service-content li {
+    font-size: 14.5px;
+  }
+}
+
+
+/* =====================================================
+   FINAL ACCESSIBILITY + CONTRAST PASS — ALL FOUR CARDS
+   Details are readable on the dark image and open on click.
+===================================================== */
+.services-page .service-card-shade {
+  background: linear-gradient(180deg,
+    rgba(2, 12, 27, .30) 0%,
+    rgba(2, 12, 27, .52) 42%,
+    rgba(2, 12, 27, .88) 100%) !important;
+}
+.services-page .service-content {
+  background: linear-gradient(180deg,
+    rgba(3, 15, 32, .66) 0%,
+    rgba(3, 15, 32, .84) 48%,
+    rgba(3, 15, 32, .96) 100%) !important;
+  color: #ffffff !important;
+  padding: clamp(24px, 2.3vw, 36px) !important;
+  justify-content: center !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.28);
+}
+.services-page .service-content .service-eyebrow {
+  color: #07586b !important;
+  background: rgba(218, 247, 250, .96) !important;
+  display: inline-flex !important;
+  align-self: flex-start !important;
+  width: fit-content !important;
+  padding: 7px 11px !important;
+  border-radius: 5px !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: 2px !important;
+  margin: 0 0 14px !important;
+  text-shadow: none !important;
+}
+.services-page .service-content h3 {
+  color: #ffffff !important;
+  font-family: "Manrope", "DM Sans", sans-serif !important;
+  font-size: clamp(23px, 2.1vw, 31px) !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  margin: 0 0 14px !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,.42);
+}
+.services-page .service-content p {
+  color: #f1f6fc !important;
+  font-size: clamp(15px, 1.12vw, 17px) !important;
+  font-weight: 500 !important;
+  line-height: 1.7 !important;
+  margin: 0 0 22px !important;
+  text-shadow: 0 1px 5px rgba(0,0,0,.48);
+}
+.services-page .service-content ul {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px 22px !important;
+}
+.services-page .service-content li {
+  color: #f8fbff !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: clamp(15px, 1.05vw, 17px) !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  padding-left: 30px !important;
+  margin: 0 !important;
+  text-shadow: 0 1px 5px rgba(0,0,0,.55);
+}
+.services-page .service-content li::before {
+  content: "⬢" !important;
+  width: 20px !important;
+  height: 20px !important;
+  top: 1px !important;
+  left: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #28b3c8 !important;
+  background: rgba(4, 35, 55, .78) !important;
+  border: 1px solid #16869e !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  text-shadow: none !important;
+}
+.services-page .service-index {
+  color: #d9f7ff !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  text-shadow: 0 2px 7px rgba(0,0,0,.7);
+}
+.services-page .service-discover {
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  text-shadow: 0 2px 7px rgba(0,0,0,.8);
+}
+.services-page .service-discover span {
+  width: 42px !important;
+  height: 42px !important;
+  color: #ffffff !important;
+  background: rgba(3, 20, 38, .76) !important;
+  border: 1.5px solid rgba(255,255,255,.9) !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.35) !important;
+  transition: transform .28s ease, background .28s ease, border-color .28s ease, box-shadow .28s ease !important;
+}
+.services-page .service-card:hover .service-discover span,
+.services-page .service-card:focus-visible .service-discover span,
+.services-page .service-card.is-active .service-discover span {
+  transform: rotate(45deg) scale(1.06) !important;
+  background: #087f98 !important;
+  border-color: #35c2d4 !important;
+  box-shadow: 0 0 0 4px rgba(21,150,173,.18), 0 7px 20px rgba(0,0,0,.38) !important;
+}
+.services-page .service-card:hover .service-content,
+.services-page .service-card:focus-visible .service-content,
+.services-page .service-card.is-active .service-content {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  visibility: visible !important;
+}
+.services-page .service-card:hover .service-teaser,
+.services-page .service-card:focus-visible .service-teaser,
+.services-page .service-card.is-active .service-teaser {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateY(-10px) !important;
+}
+.services-page .service-card:focus-visible {
+  outline: 3px solid #1596ad !important;
+  outline-offset: 4px !important;
+}
+@media (max-width: 900px) {
+  .services-page .service-content ul { gap: 10px 14px !important; }
+  .services-page .service-content li { font-size: 15px !important; }
+}
+@media (max-width: 650px) {
+  .services-page .service-card { min-height: 460px !important; }
+  .services-page .service-content { justify-content: center !important; }
+  .services-page .service-content ul { grid-template-columns: 1fr 1fr !important; }
+  .services-page .service-content li { font-size: 14.5px !important; }
+}
+@media (max-width: 420px) {
+  .services-page .service-card { min-height: 490px !important; }
+  .services-page .service-content ul { grid-template-columns: 1fr !important; gap: 9px !important; }
 }

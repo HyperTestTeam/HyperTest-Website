@@ -3,7 +3,7 @@ import "./Ourmission.css";
 
 export default function OurMission() {
   return (
-    <div className="vision-mission-page">
+    <div className="vision-mission-page mission-page">
       <section className="vm-hero mission-hero">
         <h1>Purpose That Powers Progress</h1>
         <p>

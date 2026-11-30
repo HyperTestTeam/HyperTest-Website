@@ -58,6 +58,8 @@ function Careers() {
       <section className="career-content">
         <div className="career-grid">
 
+          {/* EXISTING CAREER CARDS */}
+
           {careerSections.map((item, index) => (
 
             <article className="career-card" key={item.title}>
@@ -73,8 +75,6 @@ function Careers() {
                 <h3>{item.title}</h3>
 
                 <p>{item.description}</p>
-
-                {/* APPLY BUTTON */}
 
                 <button
                   className="career-apply-btn"
@@ -92,6 +92,39 @@ function Careers() {
             </article>
 
           ))}
+
+          {/* NEW STAY CONNECTED CARD */}
+
+          <article className="career-update-card">
+
+            <div className="career-update-stars">
+              ✦ &nbsp; ✧ &nbsp; ⋆ &nbsp; ✦
+            </div>
+
+            <div className="career-update-icon">
+              <span>✧</span>
+            </div>
+
+            <h3>Stay Connected</h3>
+
+            <p>
+              Follow HyperTest Inc. for upcoming career opportunities,
+              new openings and exciting updates. Your next opportunity
+              could be just around the corner.
+            </p>
+
+            <Link
+              to="/contact"
+              className="career-update-link"
+            >
+              Follow for Next Career Update ↗
+            </Link>
+
+            <div className="career-update-decoration">
+              ✦
+            </div>
+
+          </article>
 
         </div>
       </section>

@@ -197,7 +197,10 @@ function Contact() {
 
         <div className="contact-callout">
           <h2>Ready to transform your digital presence?</h2>
-          <p>Contact us today!</p>
+
+          <a href="/careers" className="btn btn-primary">
+            Explore  →
+          </a>
         </div>
 
         {/* CONTACT FORM + MAP */}
@@ -470,12 +473,6 @@ function Contact() {
 
           </div>
 
-        </div>
-
-        {/* SOCIAL SECTION */}
-
-        <div className="contact-social">
-          <h3>Follow our social network</h3>
         </div>
 
       </div>

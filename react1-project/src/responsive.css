@@ -146,3 +146,46 @@ button, a { -webkit-tap-highlight-color: transparent; }
   }
   .topbar .menu { position: relative !important; z-index: 10002 !important; color: #ffffff !important; }
 }
+
+/* MOBILE MENU: DIM/FREEZE THE PAGE BEHIND THE DROPDOWN */
+@media (max-width: 700px) {
+  .topbar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10000 !important;
+    isolation: isolate;
+    overflow: visible !important;
+  }
+
+  /* A fixed backdrop hides and blocks the moving page content. */
+  .topbar.menu-is-open::after {
+    content: "";
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10000;
+    display: block;
+    background: rgba(5, 12, 24, 0.72);
+    touch-action: none;
+    pointer-events: auto;
+  }
+
+  .topbar .navlinks.open {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 10002 !important;
+    max-height: calc(100dvh - 72px) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .topbar .menu {
+    position: relative !important;
+    z-index: 10003 !important;
+  }
+}

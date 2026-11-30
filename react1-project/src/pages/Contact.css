@@ -1160,7 +1160,7 @@
   margin-top: 0 !important;
   margin-bottom: 0 !important;
   padding-top: 0 !important;
-  padding-bottom: 0 !important;
+  padding-bottom: 40px !important; /* Space before Footer */
 }
 
 .contact-heading {
@@ -1221,4 +1221,55 @@
     box-sizing: border-box !important;
   }
 
+}
+
+
+/* =========================================
+   CAREERS CTA BUTTON
+   Replaces "Contact us today!" text
+========================================= */
+
+.contact-callout .btn.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 52px;
+  padding: 14px 28px;
+  margin-top: 10px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(110deg, #00abc4, #32d2e5);
+  color: #ffffff;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-callout .btn.btn-primary:hover {
+  background: #0b1735;
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 171, 196, 0.20);
+}
+
+.contact-callout .btn.btn-primary:focus-visible {
+  outline: 3px solid rgba(0, 171, 196, 0.35);
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .contact-callout .btn.btn-primary {
+    min-height: 48px;
+    padding: 12px 22px;
+    font-size: 15px;
+  }
 }

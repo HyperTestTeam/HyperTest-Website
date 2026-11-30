@@ -53,6 +53,7 @@ function ScrollToTop() {
    COMMON NAVBAR
 ===================================== */
 
+
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -117,7 +118,6 @@ function Navbar() {
 ===================================== */
 
 function Home() {
-
   const [currentSlide, setCurrentSlide] = useState(0);
 
   /* PRELOAD SLIDES */
@@ -167,14 +167,9 @@ function Home() {
     <>
       <main>
 
-        {/* =====================================
-             HERO SLIDESHOW
-        ===================================== */}
-
         <section className="hero" id="home">
 
           <div className="hero-slides">
-
             {slides.map((slide, index) => (
               <div
                 key={index}
@@ -186,13 +181,11 @@ function Home() {
                 }}
               />
             ))}
-
           </div>
 
           <div className="hero-overlay"></div>
 
           <div className="wrap hero-grid">
-
             <div className="hero-content">
 
               <span className="eyebrow hero-badge">
@@ -210,7 +203,6 @@ function Home() {
               </p>
 
               <div className="hero-actions">
-
                 <Link className="btn btn-primary" to="/services">
                   Explore Our Services ↗
                 </Link>
@@ -218,7 +210,6 @@ function Home() {
                 <Link className="btn btn-outline" to="/contact">
                   Let's Talk
                 </Link>
-
               </div>
 
               <div className="hero-tags">
@@ -229,10 +220,7 @@ function Home() {
               </div>
 
             </div>
-
           </div>
-
-          {/* PREVIOUS SLIDE */}
 
           <button
             className="hero-arrow hero-prev"
@@ -242,8 +230,6 @@ function Home() {
             &#10094;
           </button>
 
-          {/* NEXT SLIDE */}
-
           <button
             className="hero-arrow hero-next"
             onClick={nextSlide}
@@ -252,10 +238,7 @@ function Home() {
             &#10095;
           </button>
 
-          {/* SLIDE DOTS */}
-
           <div className="hero-dots">
-
             {slides.map((slide, index) => (
               <button
                 key={slide}
@@ -269,10 +252,7 @@ function Home() {
                 }
               />
             ))}
-
           </div>
-
-          {/* SCROLL */}
 
           <div className="hero-bottom">
             <a href="#about">SCROLL TO EXPLORE ↓</a>
@@ -280,16 +260,12 @@ function Home() {
 
         </section>
 
-        {/* =====================================
-             ABOUT PREVIEW
-        ===================================== */}
+        {/* ABOUT PREVIEW */}
 
         <section className="section" id="about">
-
           <div className="wrap about-grid">
 
             <div className="about-photo">
-
               <img
                 src="hypertest1.jpg"
                 alt="Team working together"
@@ -299,11 +275,9 @@ function Home() {
                 <b>Think smarter.</b>
                 Build for what comes next.
               </div>
-
             </div>
 
             <div className="about-copy">
-
               <span className="eyebrow">WHO WE ARE</span>
 
               <h2>
@@ -323,7 +297,6 @@ function Home() {
               </p>
 
               <div className="about-points">
-
                 <div className="about-point">
                   <span className="check">✓</span>
                   Innovation-led thinking
@@ -343,29 +316,22 @@ function Home() {
                   <span className="check">✓</span>
                   Practical collaboration
                 </div>
-
               </div>
 
               <Link className="btn btn-primary" to="/about">
                 Discover More About Us ↗
               </Link>
-
             </div>
 
           </div>
-
         </section>
 
-        {/* =====================================
-             SERVICES
-===================================== */}
+        {/* SERVICES */}
 
         <section className="section services" id="services">
-
           <div className="wrap">
 
             <div className="section-head">
-
               <span className="eyebrow">WHAT WE DO</span>
 
               <h2>
@@ -376,260 +342,167 @@ function Home() {
                 Explore our four service areas designed to help organizations
                 innovate, optimize operations and grow.
               </p>
-
             </div>
 
             <div className="service-grid">
 
               <article className="service-card">
-
                 <img
                   className="service-card-image"
                   src="/image1.png"
                   alt="AI and digital innovation"
                 />
-
                 <div className="service-icon">✳</div>
-
                 <h3>AI Solutions &amp; Digital Innovation</h3>
-
                 <p>
                   AI-powered technologies that help automate processes,
                   improve decisions and support business growth.
                 </p>
-
                 <Link to="/services">Explore service ↗</Link>
-
               </article>
 
               <article className="service-card">
-
                 <img
                   className="service-card-image"
                   src="/image2.png"
                   alt="eCommerce solutions"
                 />
-
                 <div className="service-icon">▣</div>
-
                 <h3>eCommerce Solutions</h3>
-
                 <p>
                   Scalable, user-friendly online commerce experiences
                   that strengthen digital presence and customer journeys.
                 </p>
-
                 <Link to="/services">Explore service ↗</Link>
-
               </article>
 
               <article className="service-card">
-
                 <img
                   className="service-card-image"
                   src="/image3.png"
                   alt="Business consulting"
                 />
-
                 <div className="service-icon">◇</div>
-
                 <h3>Business Consulting</h3>
-
                 <p>
                   Strategic guidance to identify opportunities, solve
                   challenges and improve business processes.
                 </p>
-
                 <Link to="/services">Explore service ↗</Link>
-
               </article>
 
               <article className="service-card">
-
                 <img
                   className="service-card-image"
                   src="/services.jpg"
                   alt="Resource management"
                 />
-
                 <div className="service-icon">⇄</div>
-
                 <h3>Resource Management Solutions</h3>
-
                 <p>
                   Smarter resource planning and streamlined processes
                   to support workforce and operational efficiency.
                 </p>
-
                 <Link to="/services">Explore service ↗</Link>
-
               </article>
 
             </div>
-
           </div>
-
         </section>
 
-        {/* =====================================
-             VISION AND MISSION
-===================================== */}
+        {/* VISION AND MISSION */}
 
         <section className="section" id="vision">
-
           <div className="wrap">
 
             <div className="section-head">
-
               <span className="eyebrow">OUR DIRECTION</span>
-
               <h2>Driven by Purpose. Focused on Progress.</h2>
-
               <p>
                 A clear direction for the way we think, build and work
                 with businesses.
               </p>
-
             </div>
 
             <div className="vm-grid">
 
-              {/* OUR VISION CARD */}
-
               <Link
                 to="/vision"
                 className="vm-card"
-                style={{
-                  textDecoration: "none",
-                  color: "inherit",
-                }}
+                style={{ textDecoration: "none", color: "inherit" }}
               >
-
                 <div className="vm-icon">◎</div>
-
                 <h3>Our Vision</h3>
-
                 <p>
                   To contribute to a future where businesses use technology
                   and innovation to unlock meaningful opportunities and
                   sustainable growth.
                 </p>
-
                 <span className="vm-link">
                   Explore Our Vision ↗
                 </span>
-
               </Link>
-
-              {/* OUR MISSION CARD */}
 
               <Link
                 to="/mission"
                 className="vm-card"
-                style={{
-                  textDecoration: "none",
-                  color: "inherit",
-                }}
+                style={{ textDecoration: "none", color: "inherit" }}
               >
-
                 <div className="vm-icon">↗</div>
-
                 <h3>Our Mission</h3>
-
                 <p>
                   To help organizations address business challenges through
                   thoughtful digital solutions, practical expertise and
                   collaborative execution.
                 </p>
-
                 <span className="vm-link">
                   Explore Our Mission ↗
                 </span>
-
               </Link>
 
             </div>
-
           </div>
-
         </section>
 
-        {/* =====================================
-             PROCESS
-===================================== */}
+        {/* PROCESS */}
 
         <section className="section process" id="process">
-
           <div className="wrap">
 
             <div className="section-head">
-
               <span className="eyebrow">HOW IT WORKS</span>
-
               <h2>From Business Challenge to Better Outcomes</h2>
-
               <p>
                 A simple four-step approach to understanding needs
                 and delivering solutions.
               </p>
-
             </div>
 
             <div className="steps">
-
               {[
-                [
-                  "01",
-                  "Discover",
-                  "Understand business needs, goals, challenges and opportunities."
-                ],
-                [
-                  "02",
-                  "Design",
-                  "Shape a practical solution around requirements and priorities."
-                ],
-                [
-                  "03",
-                  "Implement",
-                  "Put the solution into action, integrate and optimize workflows."
-                ],
-                [
-                  "04",
-                  "Scale",
-                  "Refine and evolve the approach as business needs grow."
-                ]
+                ["01", "Discover", "Understand business needs, goals, challenges and opportunities."],
+                ["02", "Design", "Shape a practical solution around requirements and priorities."],
+                ["03", "Implement", "Put the solution into action, integrate and optimize workflows."],
+                ["04", "Scale", "Refine and evolve the approach as business needs grow."]
               ].map(([number, title, description]) => (
-
                 <article className="step" key={number}>
-
                   <div className="step-num">{number}</div>
-
                   <h3>{title}</h3>
-
                   <p>{description}</p>
-
                 </article>
-
               ))}
-
             </div>
 
           </div>
-
         </section>
 
-        {/* =====================================
-             WHY CHOOSE US
-===================================== */}
+        {/* WHY CHOOSE US */}
 
         <section className="section" id="why">
-
           <div className="wrap why-grid">
 
             <div>
-
               <span className="eyebrow">WHY CHOOSE US</span>
-
               <h2>Technology With Your Business Goals in Mind.</h2>
 
               <p>
@@ -640,138 +513,105 @@ function Home() {
               <div className="why-list">
 
                 <div className="why-item">
-
                   <span className="check">✓</span>
-
                   <div>
                     <b>Cross-functional capabilities</b>
-
                     <small>
                       AI, eCommerce, consulting and resource management
                       under one service portfolio.
                     </small>
                   </div>
-
                 </div>
 
                 <div className="why-item">
-
                   <span className="check">✓</span>
-
                   <div>
                     <b>Solutions shaped around needs</b>
-
                     <small>
                       Recommendations and delivery aligned with your
                       business requirements.
                     </small>
                   </div>
-
                 </div>
 
                 <div className="why-item">
-
                   <span className="check">✓</span>
-
                   <div>
                     <b>Focus on practical outcomes</b>
-
                     <small>
                       Emphasis on useful improvements, efficiency and
                       long-term growth.
                     </small>
                   </div>
-
                 </div>
 
               </div>
-
             </div>
 
             <div className="why-visual">
-
               <div>
-
                 <span className="eyebrow">
                   THE HYPERTESTINC APPROACH
                 </span>
-
                 <h3>We support your local or international growth.</h3>
-
                 <p>
                   Let's explore what the right digital solution can make
                   possible for your business.
                 </p>
-
               </div>
 
               <span className="proof-note">
                 Technology and business solutions for progress.
               </span>
-
             </div>
 
           </div>
-
         </section>
 
-        {/* =====================================
-             TESTIMONIALS
-===================================== */}
+        {/* TESTIMONIALS */}
 
         <section className="section testimonials" id="testimonials">
-
           <div className="wrap">
 
             <div className="section-head">
-
               <span className="eyebrow">CLIENT EXPERIENCES</span>
-
               <h2>Trust Built Through Real Work</h2>
-
               <p>
                 Showcase authentic customer feedback and project outcomes
                 to help visitors understand the value of working with HypertestInc.
               </p>
-
             </div>
 
-            <div className="quote-grid">
+            <div className="quote-carousel">
+              <div className="quote-track">
 
-              <article className="quote">
+                {[
+                  ["HyperTest understood our business requirements and provided practical solutions to support our goals. 🚀", "Business Owner · Organization"],
+                  ["The team maintained clear communication and showed commitment throughout our project. 🤝", "Project Manager · Organization"],
+                  ["We appreciated their professional approach, attention to detail and focus on delivering quality work. ⭐", "Startup Founder · Organization"],
+                  ["HyperTest made the project process smooth with a collaborative approach and helpful support. 💙", "Technology Consultant · Organization"]
+                ].concat([
+                  ["HyperTest understood our business requirements and provided practical solutions to support our goals. 🚀", "Business Owner · Organization"],
+                  ["The team maintained clear communication and showed commitment throughout our project. 🤝", "Project Manager · Organization"],
+                  ["We appreciated their professional approach, attention to detail and focus on delivering quality work. ⭐", "Startup Founder · Organization"],
+                  ["HyperTest made the project process smooth with a collaborative approach and helpful support. 💙", "Technology Consultant · Organization"]
+                ]).map(([description, role], index) => (
+                  <article
+                    className="quote"
+                    key={index}
+                    aria-hidden={index >= 4 ? "true" : undefined}
+                  >
+                    <div className="stars">★★★★★</div>
+                    <p>{description}</p>
+                    <b>Verified client name</b>
+                    <small>{role}</small>
+                  </article>
+                ))}
 
-                <div className="stars">★★★★★</div>
-
-                <p>
-                  Add an approved customer quote describing the challenge,
-                  the solution delivered and the business impact.
-                </p>
-
-                <b>Verified client name</b>
-
-                <small>Client designation · Organization</small>
-
-              </article>
-
-              <article className="quote">
-
-                <div className="stars">★★★★★</div>
-
-                <p>
-                  Add a second approved customer quote supported by a real
-                  project or measurable outcome.
-                </p>
-
-                <b>Verified client name</b>
-
-                <small>Client designation · Organization</small>
-
-              </article>
-
+              </div>
             </div>
 
           </div>
-
         </section>
 
       </main>
@@ -795,43 +635,23 @@ function App() {
   return (
     <BrowserRouter>
 
-      {/* AUTOMATIC SCROLL TO TOP */}
       <ScrollToTop />
 
       <Navbar />
 
       <Routes>
-
-        {/* HOME */}
         <Route path="/" element={<Home />} />
-
-        {/* ABOUT */}
         <Route path="/about" element={<About />} />
-
-        {/* SERVICES */}
         <Route path="/services" element={<Services />} />
-
-        {/* CAREERS */}
         <Route path="/careers" element={<Careers />} />
-
-        {/* CONTACT */}
         <Route path="/contact" element={<Contact />} />
-
-        {/* OUR VISION */}
         <Route path="/vision" element={<OurVision />} />
-
-        {/* OUR MISSION */}
         <Route path="/mission" element={<OurMission />} />
-
-        {/* APPLICATION PAGE */}
         <Route path="/apply/:position" element={<Apply />} />
-
       </Routes>
 
-      {/* FOOTER */}
       <FooterWrapper />
 
-      {/* CHATBOT */}
       <Chatbot />
 
     </BrowserRouter>

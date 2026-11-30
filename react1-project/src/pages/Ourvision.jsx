@@ -1,3 +1,4 @@
+import React from "react";
 import { Link } from "react-router-dom";
 import "./Ourvision.css";
 
@@ -47,13 +48,17 @@ export default function OurVision() {
           </div>
         </div>
 
-        <Link to="/" className="vm-back-link">
-          ← Back to Home
-        </Link>
+        {/* BUTTON WRAPPER */}
+        <div className="vm-button-group">
+          <Link to="/" className="vm-back-link">
+            ← Back to Home
+          </Link>
 
-        <Link to="/mission" className="vm-next-link">
-          Our Mission →
-        </Link>
+          <Link to="/mission" className="vm-next-link">
+            Our Mission →
+          </Link>
+        </div>
+
       </section>
     </div>
   );

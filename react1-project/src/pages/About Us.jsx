@@ -1,12 +1,13 @@
-
-import "./About Us.css";
 import { Link } from "react-router-dom";
+import "./About Us.css";
 import {
   BrainCircuit,
   Users,
   Rocket,
   Target
 } from "lucide-react";
+
+
 
 function About() {
   return (
@@ -114,11 +115,7 @@ function About() {
 
             <div className="vm-grid">
 
-              {/* OUR VISION LINK */}
-              <Link
-                to="/vision"
-                className="vm-card vm-link"
-              >
+              <article className="vm-card">
                 <div className="vm-icon">◎</div>
 
                 <h3>Our Vision</h3>
@@ -128,14 +125,12 @@ function About() {
                   and innovation to unlock meaningful opportunities and
                   sustainable growth.
                 </p>
+                <Link to="/vision" className="vm-explore">
+                  Explore Our Vision →
+                </Link>
+              </article>
 
-              </Link>
-
-              {/* OUR MISSION LINK */}
-              <Link
-                to="/mission"
-                className="vm-card vm-link"
-              >
+              <article className="vm-card">
                 <div className="vm-icon">↗</div>
 
                 <h3>Our Mission</h3>
@@ -145,8 +140,10 @@ function About() {
                   thoughtful digital solutions, practical expertise and
                   collaborative execution.
                 </p>
-
-              </Link>
+                <Link to="/mission" className="vm-explore">
+                  Explore Our Mission →
+                </Link>
+              </article>
 
             </div>
           </div>
@@ -264,6 +261,7 @@ function About() {
         </section>
 
       </main>
+
     </div>
   );
 }
