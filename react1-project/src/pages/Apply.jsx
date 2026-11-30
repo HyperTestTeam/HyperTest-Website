@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { apiUrl } from "../api";
 import "./Apply.css";
 
 function Apply() {
@@ -250,7 +251,7 @@ function Apply() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/careers/submit/",
+        apiUrl("/api/careers/submit/"),
         {
           method: "POST",
           body: data,

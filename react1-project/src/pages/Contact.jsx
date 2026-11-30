@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { apiUrl } from "../api";
 import "./Contact.css";
 
 function Contact() {
@@ -87,7 +88,7 @@ function Contact() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/contact/submit/",
+        apiUrl("/api/contact/submit/"),
         {
           method: "POST",
           headers: {
