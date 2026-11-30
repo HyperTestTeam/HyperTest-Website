@@ -399,6 +399,7 @@
   font-size: 14px;
   font-weight: 700;
 }
+
 /* =========================================
    CHAT INPUT
 ========================================= */
@@ -568,10 +569,302 @@
 
 @media (max-width: 350px) {
 
- 
-
   .chat-window {
     width: calc(100vw - 20px);
   }
 
+}
+
+/* ============================================
+   CHATBOT ALIGNMENT — 250px to 2560px
+============================================ */
+
+/* Base alignment (applies to all sizes) */
+.chatbot {
+  right: 25px;
+  bottom: 25px;
+}
+
+.chat-toggle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Header */
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-header-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.chat-header-status {
+  display: flex;
+  align-items: center;
+}
+
+/* Messages */
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.chat-message-group {
+  display: flex;
+  align-items: flex-start;
+}
+
+.chat-message-group.user {
+  justify-content: flex-end;
+}
+
+.chat-message-group.bot {
+  justify-content: flex-start;
+}
+
+.chat-message-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.chat-message-group.user .chat-message-content {
+  align-items: flex-end;
+}
+
+/* Quick Actions & Service Cards */
+.chat-quick-actions,
+.chat-service-options {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.chat-quick-actions button.chat-quick-action,
+.chat-service-option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.quick-action-title,
+.service-info {
+  text-align: left;
+}
+
+.quick-action-arrow,
+.service-arrow {
+  margin-left: auto;
+}
+
+/* Input */
+.chat-input {
+  display: flex;
+  align-items: center;
+}
+
+.chat-input input {
+  text-align: left;
+}
+
+.chat-input button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Footer */
+.chat-footer {
+  text-align: center;
+}
+
+/* ============================================
+   LARGE SCREENS — 1050px to 2560px
+============================================ */
+
+@media (min-width: 1050px) and (max-width: 2560px) {
+
+  .chatbot {
+    right: 30px;
+    bottom: 30px;
+  }
+
+  .chat-window {
+    right: 0;
+    bottom: 115px;
+  }
+
+  .chat-header-brand {
+    align-items: flex-start;
+  }
+
+  .chat-message-group.user {
+    justify-content: flex-end;
+  }
+
+  .chat-message-group.bot {
+    justify-content: flex-start;
+  }
+
+  .chat-quick-actions button.chat-quick-action,
+  .chat-service-option {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+/* ============================================
+   TABLET — 641px to 1049px
+============================================ */
+
+@media (min-width: 641px) and (max-width: 1049px) {
+
+  .chatbot {
+    right: 22px;
+    bottom: 22px;
+  }
+
+  .chat-window {
+    right: 0;
+    bottom: 105px;
+  }
+
+  .chat-message-group.user {
+    justify-content: flex-end;
+  }
+
+  .chat-message-group.bot {
+    justify-content: flex-start;
+  }
+}
+
+/* ============================================
+   MOBILE — 250px to 640px
+============================================ */
+
+@media (max-width: 640px) {
+
+  .chatbot {
+    right: 15px;
+    bottom: 15px;
+  }
+
+  .chat-window {
+    right: 0;
+    left: auto;
+    bottom: 90px;
+    margin: 0 auto;
+  }
+
+  .chat-header {
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .chat-header-brand {
+    align-items: flex-start;
+  }
+
+  .chat-message-group.user {
+    justify-content: flex-end;
+  }
+
+  .chat-message-group.bot {
+    justify-content: flex-start;
+  }
+
+  .chat-quick-actions,
+  .chat-service-options {
+    align-items: stretch;
+  }
+
+  .chat-quick-actions button.chat-quick-action,
+  .chat-service-option {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .chat-input {
+    align-items: center;
+  }
+
+  .chat-footer {
+    text-align: center;
+  }
+}
+
+/* ============================================
+   VERY SMALL — 250px to 350px
+============================================ */
+
+@media (max-width: 350px) {
+
+  .chatbot {
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .chat-window {
+    width: calc(100vw - 20px);
+    right: 0;
+    bottom: 85px;
+  }
+
+  .chat-header-brand {
+    align-items: flex-start;
+  }
+
+  .chat-message-group.user {
+    justify-content: flex-end;
+  }
+
+  .chat-message-group.bot {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 450px) and (max-width: 770px) {
+
+  .chatbot {
+    right: 30px;
+    bottom: 30px;
+  }
+
+  .chat-window {
+    right: 0;
+    bottom: 115px;
+  }
+
+  .chat-header-brand {
+    align-items: flex-start;
+  }
+
+  .chat-message-group.user {
+    justify-content: flex-end;
+  }
+
+  .chat-message-group.bot {
+    justify-content: flex-start;
+  }
+
+  .chat-quick-actions button.chat-quick-action,
+  .chat-service-option {
+    justify-content: flex-start;
+    text-align: left;
+  }
 }

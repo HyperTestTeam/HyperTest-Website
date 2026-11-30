@@ -189,3 +189,472 @@ button, a { -webkit-tap-highlight-color: transparent; }
     z-index: 10003 !important;
   }
 }
+
+/* MOBILE NAVIGATION: keep the header visible and isolate menu scrolling. */
+@media (max-width: 700px) {
+  .topbar {
+    position: sticky !important;
+    top: 0 !important;
+    left: 0;
+    width: 100%;
+    z-index: 10000 !important;
+    overflow: visible !important;
+  }
+
+  .topbar.menu-is-open {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 10000 !important;
+  }
+
+  .topbar.menu-is-open::after {
+    content: "";
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10000;
+    display: block;
+    background: rgba(5, 12, 24, 0.72);
+    touch-action: none;
+    pointer-events: auto;
+  }
+
+  .topbar .nav {
+    position: relative !important;
+    z-index: 10002 !important;
+  }
+
+  .topbar .navlinks.open {
+    position: fixed !important;
+    top: 72px !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-height: calc(100dvh - 72px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    z-index: 10002 !important;
+  }
+
+  .topbar .menu {
+    position: relative !important;
+    z-index: 10003 !important;
+    flex: 0 0 auto;
+    touch-action: manipulation;
+  }
+}
+
+
+/* =========================================
+   HOME PAGE: REDUCE EXCESS SECTION WHITESPACE
+   Scoped to Home only; other pages are unchanged.
+========================================= */
+.home-page {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.home-page > section {
+  display: flow-root;
+  width: 100%;
+  margin: 0 !important;
+  padding-top: 58px !important;
+  padding-bottom: 58px !important;
+}
+
+/* Hero already controls its own height; do not add section padding to it. */
+.home-page > .hero {
+  display: flex;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  min-height: calc(100vh - 130px);
+}
+
+.home-page > .section-head {
+  margin-bottom: 30px;
+}
+
+.home-page .section-head {
+  margin-bottom: 32px;
+}
+
+.home-page .services {
+  padding-top: 58px !important;
+  padding-bottom: 58px !important;
+}
+
+.home-page .about-grid,
+.home-page .why-grid {
+  row-gap: 28px;
+}
+
+.home-page .service-grid,
+.home-page .steps,
+.home-page .quote-carousel {
+  margin-top: 0;
+}
+
+/* Keep adjacent sections visually continuous without extra white gaps. */
+.home-page > section + section {
+  margin-top: 0 !important;
+}
+
+@media (max-width: 700px) {
+  .home-page > section {
+    padding-top: 34px !important;
+    padding-bottom: 34px !important;
+  }
+
+  .home-page > .hero {
+    min-height: calc(100svh - 72px);
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .home-page .services {
+    padding-top: 36px !important;
+    padding-bottom: 36px !important;
+  }
+
+  .home-page .section-head {
+    margin-bottom: 22px;
+  }
+
+  .home-page .about-grid,
+  .home-page .why-grid {
+    row-gap: 22px;
+  }
+}
+
+@media (max-width: 360px) {
+  .home-page > section {
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
+  }
+
+  .home-page .services {
+    padding-top: 30px !important;
+    padding-bottom: 30px !important;
+  }
+}
+
+
+/* =========================================
+   HERO TEXT LEGIBILITY — ALL SMALL SCREENS
+   Keep the background artwork behind the copy,
+   not across the letters or controls.
+========================================= */
+@media (max-width: 700px) {
+  .hero {
+    position: relative;
+    min-height: clamp(620px, 100svh, 790px) !important;
+    display: flex !important;
+    align-items: center !important;
+    overflow: hidden !important;
+    isolation: isolate;
+  }
+
+  .hero-slides {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+  }
+
+  .hero-slide {
+    background-position: 72% center !important;
+    background-size: cover !important;
+    filter: brightness(.42) saturate(.82) contrast(1.08) !important;
+  }
+
+  /* A dark, even overlay protects text from bright image details. */
+  .hero-overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2 !important;
+    background:
+      linear-gradient(180deg, rgba(7, 13, 39, .78) 0%, rgba(7, 13, 39, .62) 52%, rgba(7, 13, 39, .86) 100%),
+      linear-gradient(90deg, rgba(7, 13, 39, .48), rgba(7, 13, 39, .18)) !important;
+  }
+
+  .hero-grid {
+    position: relative !important;
+    z-index: 4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: calc(100% - 36px) !important;
+    max-width: 560px !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    padding: 88px 0 126px !important;
+  }
+
+  .hero-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    padding: 20px 16px 22px !important;
+    border: 1px solid rgba(190, 221, 255, .20);
+    border-radius: 22px;
+    background: rgba(7, 16, 48, .46);
+    box-shadow: 0 16px 44px rgba(0, 0, 0, .22);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+    text-align: center !important;
+  }
+
+  .hero-content .hero-badge {
+    display: inline-flex !important;
+    justify-content: center !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 8px 11px !important;
+    font-size: clamp(8px, 2.25vw, 10px) !important;
+    line-height: 1.35 !important;
+    letter-spacing: .65px !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  .hero-content h1,
+  .hero-content .hero-title {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 20px auto 16px !important;
+    color: #fff !important;
+    font-size: clamp(30px, 8.1vw, 43px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -1.35px !important;
+    text-align: center !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    text-wrap: balance;
+  }
+
+  .hero-title span {
+    display: block;
+    max-width: 100%;
+  }
+
+  .hero-copy {
+    width: 100% !important;
+    max-width: 470px !important;
+    margin: 0 auto !important;
+    color: #f0f4ff !important;
+    font-size: clamp(14px, 3.8vw, 16px) !important;
+    line-height: 1.65 !important;
+    text-align: center !important;
+    overflow-wrap: break-word;
+  }
+
+  .hero-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 420px !important;
+    margin: 22px auto 0 !important;
+    gap: 10px !important;
+  }
+
+  .hero-actions a,
+  .hero-actions button {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 52px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 12px 14px !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  .hero-tags {
+    justify-content: center !important;
+    max-width: 100% !important;
+    margin-top: 18px !important;
+    gap: 7px !important;
+  }
+
+  .hero-tags span {
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+    padding: 6px 9px !important;
+    color: #eef4ff !important;
+    border-color: rgba(255,255,255,.25) !important;
+    background: rgba(255,255,255,.09) !important;
+  }
+
+  /* Keep slide arrows outside the main text block. */
+  .hero-arrow {
+    z-index: 6 !important;
+    top: auto !important;
+    bottom: 74px !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .hero-prev { left: 14px !important; }
+  .hero-next { right: 14px !important; }
+
+  .hero-dots {
+    z-index: 6 !important;
+    bottom: 42px !important;
+  }
+
+  .hero-bottom {
+    z-index: 6 !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: 12px !important;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 90px);
+    text-align: center !important;
+    white-space: nowrap;
+  }
+}
+
+/* Extra-small phones: keep every word inside the viewport. */
+@media (max-width: 380px) {
+  .hero {
+    min-height: 650px !important;
+  }
+
+  .hero-grid {
+    width: calc(100% - 24px) !important;
+    padding: 82px 0 124px !important;
+  }
+
+  .hero-content {
+    padding: 17px 11px 18px !important;
+    border-radius: 18px;
+  }
+
+  .hero-content h1,
+  .hero-content .hero-title {
+    font-size: clamp(27px, 8.2vw, 32px) !important;
+    letter-spacing: -1px !important;
+    line-height: 1.15 !important;
+  }
+
+  .hero-copy {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+  }
+
+  .hero-badge {
+    font-size: 8px !important;
+    letter-spacing: .35px !important;
+  }
+}
+
+@media (max-width: 320px) {
+  .hero {
+    min-height: 670px !important;
+  }
+
+  .hero-grid {
+    width: calc(100% - 18px) !important;
+    padding-top: 78px !important;
+  }
+
+  .hero-content {
+    padding: 15px 9px 16px !important;
+  }
+
+  .hero-content h1,
+  .hero-content .hero-title {
+    font-size: 27px !important;
+    letter-spacing: -.85px !important;
+  }
+
+  .hero-actions a,
+  .hero-actions button {
+    min-height: 48px !important;
+    font-size: 13px !important;
+  }
+}
+
+
+/* FINAL MOBILE HERO SPACING + SLIDER DOT POSITION */
+@media (max-width: 700px) {
+  /* Pull the hero copy card upward to remove the large blank area below header. */
+  .hero-grid {
+    padding-top: 38px !important;
+    padding-bottom: 126px !important;
+    transform: translateY(-30px);
+  }
+
+  /* Put all four slide indicators in the center, between the left/right arrows. */
+  .hero-dots {
+    position: absolute !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: 88px !important;
+    top: auto !important;
+    transform: translateX(-50%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: max-content !important;
+    margin: 0 !important;
+    z-index: 7 !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-grid {
+    padding-top: 30px !important;
+    padding-bottom: 122px !important;
+    transform: translateY(-34px);
+  }
+
+  .hero-dots {
+    bottom: 88px !important;
+  }
+}
+
+@media (max-width: 320px) {
+  .hero-grid {
+    padding-top: 26px !important;
+    transform: translateY(-36px);
+  }
+}
+/* CAREERS PAGE - MOBILE FULL WIDTH FIX */
+
+@media (max-width: 700px) {
+
+  .careers-page {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .careers-page .careers-hero {
+    width: 100% !important;
+    max-width: 100% !important;
+    position: relative !important;
+    left: 0 !important;
+    margin: 0 !important;
+
+    background-size: cover !important;
+    background-position: center !important;
+  }
+
+}

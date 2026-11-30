@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import {
   BrowserRouter,
@@ -59,8 +58,46 @@ function Navbar() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  // Lock the document at its current position while the mobile menu is open.
+  // The menu itself remains independently scrollable.
+  useEffect(() => {
+    if (!menuOpen || window.innerWidth > 700) return undefined;
+
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const html = document.documentElement;
+    const previousBodyStyles = {
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      width: body.style.width,
+      overflow: body.style.overflow,
+    };
+    const previousHtmlOverflow = html.style.overflow;
+
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+    html.style.overflow = "hidden";
+
+    return () => {
+      body.style.position = previousBodyStyles.position;
+      body.style.top = previousBodyStyles.top;
+      body.style.left = previousBodyStyles.left;
+      body.style.right = previousBodyStyles.right;
+      body.style.width = previousBodyStyles.width;
+      body.style.overflow = previousBodyStyles.overflow;
+      html.style.overflow = previousHtmlOverflow;
+      window.scrollTo(0, scrollY);
+    };
+  }, [menuOpen]);
+
   return (
-    <header className="topbar">
+    <header className={`topbar${menuOpen ? " menu-is-open" : ""}`}>
       <div className="nav">
 
         {/* LOGO */}
@@ -165,7 +202,7 @@ function Home() {
 
   return (
     <>
-      <main>
+      <main className="home-page">
 
         <section className="hero" id="home">
 
@@ -211,15 +248,7 @@ function Home() {
                   Let's Talk
                 </Link>
               </div>
-
-              <div className="hero-tags">
-                <span>✦ AI &amp; Digital Innovation</span>
-                <span>✦ E-Commerce</span>
-                <span>✦ Business Consulting</span>
-                <span>✦ Resource Management</span>
-              </div>
-
-            </div>
+</div>
           </div>
 
           <button
@@ -411,58 +440,6 @@ function Home() {
         </section>
 
         {/* VISION AND MISSION */}
-
-        <section className="section" id="vision">
-          <div className="wrap">
-
-            <div className="section-head">
-              <span className="eyebrow">OUR DIRECTION</span>
-              <h2>Driven by Purpose. Focused on Progress.</h2>
-              <p>
-                A clear direction for the way we think, build and work
-                with businesses.
-              </p>
-            </div>
-
-            <div className="vm-grid">
-
-              <Link
-                to="/vision"
-                className="vm-card"
-                style={{ textDecoration: "none", color: "inherit" }}
-              >
-                <div className="vm-icon">◎</div>
-                <h3>Our Vision</h3>
-                <p>
-                  To contribute to a future where businesses use technology
-                  and innovation to unlock meaningful opportunities and
-                  sustainable growth.
-                </p>
-                <span className="vm-link">
-                  Explore Our Vision ↗
-                </span>
-              </Link>
-
-              <Link
-                to="/mission"
-                className="vm-card"
-                style={{ textDecoration: "none", color: "inherit" }}
-              >
-                <div className="vm-icon">↗</div>
-                <h3>Our Mission</h3>
-                <p>
-                  To help organizations address business challenges through
-                  thoughtful digital solutions, practical expertise and
-                  collaborative execution.
-                </p>
-                <span className="vm-link">
-                  Explore Our Mission ↗
-                </span>
-              </Link>
-
-            </div>
-          </div>
-        </section>
 
         {/* PROCESS */}
 
