@@ -1832,3 +1832,28 @@
     text-align: center;
   }
 }
+
+/* REAL LUCIDE ICONS - CONTACT PAGE */
+.contact-info-icon {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #07869d;
+  background: #e6f9fc;
+  border-radius: 14px;
+}
+
+.contact-info-icon svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.contact-detail > svg {
+  color: #07869d;
+  flex-shrink: 0;
+}

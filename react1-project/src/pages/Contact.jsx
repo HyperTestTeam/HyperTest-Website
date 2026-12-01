@@ -1,6 +1,6 @@
-
 import { useState } from "react";
 import { apiUrl } from "../api";
+import { MapPin, Mail } from "lucide-react";
 import "./Contact.css";
 
 function Contact() {
@@ -152,7 +152,7 @@ function Contact() {
         <div className="contact-info-grid">
 
           <article className="contact-info-card">
-            <span className="contact-info-icon">⌖</span>
+            <span className="contact-info-icon"><MapPin size={28} strokeWidth={2.2} aria-hidden="true" /></span>
 
             <h3>Houston Address</h3>
 
@@ -164,7 +164,7 @@ function Contact() {
           </article>
 
           <article className="contact-info-card">
-            <span className="contact-info-icon">⌖</span>
+            <span className="contact-info-icon"><MapPin size={28} strokeWidth={2.2} aria-hidden="true" /></span>
 
             <h3>Address India</h3>
 
@@ -180,7 +180,7 @@ function Contact() {
           </article>
 
           <article className="contact-info-card">
-            <span className="contact-info-icon">✉</span>
+            <span className="contact-info-icon"><Mail size={28} strokeWidth={2.2} aria-hidden="true" /></span>
 
             <h3>Email Address</h3>
 
@@ -224,7 +224,7 @@ function Contact() {
               </p>
 
               <div className="contact-detail">
-                ✉{" "}
+                <Mail size={20} strokeWidth={2.2} aria-hidden="true" />{" "}
                 <a href="mailto:info@hypertestinc.in">
                   info@hypertestinc.in
                 </a>
@@ -455,7 +455,7 @@ function Contact() {
 
             <div className="contact-map-address">
 
-              <span className="contact-info-icon">⌖</span>
+              <span className="contact-info-icon"><MapPin size={28} strokeWidth={2.2} aria-hidden="true" /></span>
 
               <div>
 

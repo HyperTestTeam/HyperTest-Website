@@ -15,19 +15,11 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.http import JsonResponse
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
-
-def health_check(request):
-    """Return service health status for Render health checks."""
-    return JsonResponse({"status": "ok", "service": "HyperTestBackend"})
-
-
 urlpatterns = [
-    path("", health_check, name="health_check"),
     path("admin/", admin.site.urls),
     path("api/contact/", include("contact.urls")),
     path("api/careers/", include("careers.urls")),

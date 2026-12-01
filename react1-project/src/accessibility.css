@@ -1,0 +1,294 @@
+/* =========================================================
+   HYPERTEST — SITE-WIDE TEXT CONTRAST & READABILITY
+   Loaded after all page styles so pale text on light surfaces
+   is replaced with deeper, readable colours.
+   Dark hero sections, image overlays, buttons and footer are
+   intentionally preserved.
+========================================================= */
+
+:root {
+  --muted: #46586b;
+  --text: #172f43;
+}
+
+/* Home page: readable text on white / pale sections */
+.section-head p,
+.about-copy p,
+.about-point,
+.vm-card p,
+.process .section-head p,
+.quote-section .section-head p {
+  color: #344b60 !important;
+}
+
+.section-head h2,
+.about-copy h2,
+.vm-card h3,
+.vm-card h2 {
+  color: #102b43 !important;
+}
+
+.eyebrow,
+.about-eyebrow,
+.section-head .eyebrow {
+  color: #006b83 !important;
+}
+
+/* About page */
+.about-page .about-copy p,
+.about-page .about-section p,
+.about-page .about-why-card p,
+.about-page .about-point,
+.about-page .about-why-card li {
+  color: #344b60 !important;
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.about-page .about-why-card h3 {
+  color: #102b43 !important;
+}
+
+.about-page .about-eyebrow,
+.about-page .eyebrow {
+  color: #006b83 !important;
+}
+
+/* Careers page — keep the hero and dark/photo overlays white */
+.careers-page .career-card-content p,
+.careers-page .career-update-card p,
+.careers-page .career-card-content li,
+.careers-page .career-details p {
+  color: #344b60 !important;
+}
+
+.careers-page .career-card-content h2,
+.careers-page .career-card-content h3,
+.careers-page .career-update-card h2,
+.careers-page .career-update-card h3 {
+  color: #102b43 !important;
+}
+
+.careers-page .career-eyebrow,
+.careers-page .career-card-content .eyebrow {
+  color: #006b83 !important;
+}
+
+/* Contact page — headings, descriptions, labels and form hints */
+.contact-page .contact-info-card p,
+.contact-page .contact-heading-content p,
+.contact-page .contact-copy,
+.contact-page .contact-form p,
+.contact-page .contact-form label,
+.contact-page .contact-form small,
+.contact-page .contact-info-card small {
+  color: #344b60 !important;
+}
+
+.contact-page h1,
+.contact-page h2,
+.contact-page h3,
+.contact-page .contact-info-card h3 {
+  color: #102b43 !important;
+}
+
+.contact-page .contact-heading-line,
+.contact-page .contact-eyebrow,
+.contact-page .eyebrow {
+  color: #006b83 !important;
+}
+
+/* Application forms */
+.apply-page .apply-card p,
+.apply-page .apply-card label,
+.apply-page .apply-card small,
+.apply-page .apply-form-group label,
+.apply-page .apply-help,
+.apply-page .form-description {
+  color: #344b60 !important;
+}
+
+.apply-page h1,
+.apply-page h2,
+.apply-page h3,
+.apply-page .apply-card-heading {
+  color: #102b43 !important;
+}
+
+.apply-page input::placeholder,
+.apply-page textarea::placeholder {
+  color: #66798a !important;
+  opacity: 1 !important;
+}
+
+/* Vision and Mission pages */
+.vision-mission-page .vm-hero p,
+.vision-mission-page .vm-detail p,
+.vision-mission-page .mission-text p,
+.vision-mission-page .vision-text p {
+  color: #344b60 !important;
+}
+
+.vision-mission-page h1,
+.vision-mission-page h2,
+.vision-mission-page h3 {
+  color: #102b43 !important;
+}
+
+.vision-mission-page .vm-eyebrow {
+  color: #006b83 !important;
+}
+
+/* Services page — retain bright white text on the dark image cards */
+.services-page .services-main > .services-box > p,
+.services-page .services-main .services-intro,
+.services-page .services-main .services-description {
+  color: #344b60 !important;
+}
+
+.services-page .services-main h2,
+.services-page .services-main h3:not(.service-content h3) {
+  color: #102b43 !important;
+}
+
+/* Form controls across pages: visible placeholder and entered text */
+input,
+textarea,
+select {
+  color: #172f43;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #66798a;
+  opacity: 1;
+}
+
+/* Links on light surfaces: deeper cyan for stronger contrast */
+.about-page a:not(.btn):not(.about-hero a),
+.careers-page a:not(.career-apply-btn):not(.careers-hero a),
+.contact-page a:not(.btn),
+.vision-mission-page a:not(.vm-back-link):not(.vm-next-link) {
+  text-decoration-thickness: 1px;
+}
+
+/* Keyboard focus remains easy to see */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #087f98;
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   PHOTO / DARK HERO SECTIONS — FORCE HIGH-CONTRAST WHITE TEXT
+   These rules intentionally come last to override light/dark
+   text colours inherited from general page readability rules.
+========================================================= */
+
+/* Home page slideshow hero (text over the dark technology image) */
+.hero .hero-content,
+.hero .hero-content h1,
+.hero .hero-content h1 em,
+.hero .hero-content .hero-copy,
+.hero .hero-content p,
+.hero .hero-content .eyebrow,
+.hero .hero-content .hero-tags,
+.hero .hero-content .hero-tags span,
+.hero .hero-content .hero-side-note,
+.hero .hero-content .hero-side-note small {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* Keep the small hero label/badge readable on its dark background */
+.hero .hero-content .eyebrow,
+.hero .hero-content .hero-tags span {
+  border-color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* Contact page hero — title and all supporting text must stay white */
+.contact-page .contact-heading,
+.contact-page .contact-heading h1,
+.contact-page .contact-heading h2,
+.contact-page .contact-heading p,
+.contact-page .contact-heading .eyebrow,
+.contact-page .contact-heading-content,
+.contact-page .contact-heading-content * {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* Preserve the cyan decorative underline */
+.contact-page .contact-heading .contact-heading-line {
+  background: #20C5F5 !important;
+  text-shadow: none !important;
+}
+
+
+/* =========================================================
+   FINAL FIX — HOME HERO WHITE HEADING + LARGER CONTACT ICONS
+   Applied after all other page styles to prevent dark text
+   or gradient text-fill rules from overriding the white title.
+========================================================= */
+.hero .hero-content h1,
+.hero .hero-content h1 span,
+.hero .hero-content h1 em,
+.hero .hero-content .hero-title,
+.hero .hero-content .hero-title span,
+.hero .hero-content .hero-title em {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  opacity: 1 !important;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.72) !important;
+}
+
+/* The three Contact Us card symbols: location, location, email */
+.contact-page .contact-info-card .contact-info-icon {
+  width: 64px !important;
+  height: 64px !important;
+  min-width: 64px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 36px !important;
+  line-height: 1 !important;
+  font-weight: 600 !important;
+  border-radius: 16px !important;
+  margin-bottom: 20px !important;
+}
+
+@media (max-width: 600px) {
+  .contact-page .contact-info-card .contact-info-icon {
+    width: 58px !important;
+    height: 58px !important;
+    min-width: 58px !important;
+    font-size: 33px !important;
+  }
+}
+
+/* ABOUT US PAGE — HERO TITLE ON TOP OF THE BACKGROUND IMAGE
+   Keep the two-line hero heading bright white regardless of
+   the site-wide dark heading rules above. */
+.about-page .about-hero h1,
+.about-page .about-hero h1 span,
+.about-page .about-hero h1 strong,
+.about-page .about-hero h1 em {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  opacity: 1 !important;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.78) !important;
+}

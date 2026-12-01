@@ -76,7 +76,7 @@ select {
 
 .eyebrow {
   color: var(--cyan-dark);
-  font-size: 12px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: 2px;
   text-transform: uppercase;

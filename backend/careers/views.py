@@ -21,8 +21,10 @@ def submit_application(request):
     position = request.POST.get("position", "").strip()
     resume = request.FILES.get("resume")
 
-    # Employment category ni Internal Hiring ga normalize chestham
-    if application_type.lower() == "employment":
+    # Normalize application type
+    # Employment and Career Progression are treated as Internal Hiring
+
+    if application_type.lower() in ["employment", "career progression"]:
         application_type = "Internal Hiring"
 
     allowed_types = [
@@ -32,6 +34,7 @@ def submit_application(request):
         "Internal Hiring",
     ]
 
+    # Application type validation
     if application_type not in allowed_types:
         return JsonResponse(
             {"error": "Invalid application type."},
@@ -74,14 +77,16 @@ def submit_application(request):
 
     # Internal Hiring validation
     if application_type == "Internal Hiring":
+
         if not employee_id or not college_department:
             return JsonResponse(
                 {"error": "Employee ID and current department are required."},
                 status=400
             )
 
-    # Employment role validation
+    # Current role validation for Internal Hiring
     if application_type == "Internal Hiring" and current_role:
+
         if not re.fullmatch(r"[A-Za-z ]+", current_role):
             return JsonResponse(
                 {"error": "Current role must contain only letters and spaces."},
@@ -115,7 +120,7 @@ def submit_application(request):
             status=400
         )
 
-    # Save to MySQL and media folder
+    # Save application to MySQL
     application = CareerApplication.objects.create(
         full_name=full_name,
         application_type=application_type,
@@ -129,6 +134,7 @@ def submit_application(request):
         resume=resume,
     )
 
+    # Success response
     return JsonResponse(
         {
             "message": "Application submitted successfully!",
