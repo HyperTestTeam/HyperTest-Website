@@ -170,7 +170,7 @@ function About() {
 
               <a
                 className="about-why-button"
-                href="/#contact"
+                href="/Contact"
               >
                 LET'S TALK
               </a>

@@ -2,6 +2,7 @@
    HYPERTESTINC HEADER
    CYAN + WHITE PROFESSIONAL THEME
    (light + dark support)
+   RESPONSIVE: 250px  ->  2560px
 ========================================= */
 
 :root {
@@ -14,6 +15,10 @@
   --overlay-bg: rgba(8, 25, 40, 0.45);
   --dd-bg: #ffffff;
   --dd-hover: #eefafd;
+
+  /* UPDATED: header height okate variable lo, breakpoints lo marthundi.
+     Mobile panel / overlay kuda idi use chesthayi, so alignment eppudu correct. */
+  --hdr-h: 90px;
 }
 
 :root[data-theme="dark"] {
@@ -30,12 +35,13 @@
 
 .hyper-header {
   width: 100%;
-  height: 90px;
+  height: var(--hdr-h);               /* UPDATED */
   padding: 0 5%;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;                          /* UPDATED: logo & menu button gap */
 
   background: var(--hdr-bg);
   border-bottom: 1px solid var(--hdr-border);
@@ -58,6 +64,8 @@
 .header-logo {
   display: flex;
   align-items: center;
+  min-width: 0;                       /* UPDATED: chinna screens lo shrink avvadaniki */
+  flex-shrink: 1;
 }
 
 .header-logo a {
@@ -90,6 +98,7 @@
   font-family: inherit;
 
   text-decoration: none;
+  white-space: nowrap;                /* UPDATED: links break avvakunda */
   transition: all 0.3s ease;
 }
 
@@ -194,6 +203,7 @@
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;                /* UPDATED */
 
   border: 1px solid var(--hdr-border);
   border-radius: 999px;
@@ -236,6 +246,7 @@
 
 .menu-toggle {
   display: none;
+  flex-shrink: 0;                     /* UPDATED: eppudu chinnaga avvadu */
 
   background: transparent;
   border: none;
@@ -286,8 +297,9 @@
 }
 
 /* DESKTOP DROPDOWN POPUP */
+/* UPDATED: 701px -> 901px (mobile menu breakpoint tho match avvali) */
 
-@media (min-width: 701px) {
+@media (min-width: 901px) {
 
   .dropdown-menu {
     position: absolute;
@@ -329,14 +341,123 @@
 }
 
 /* =========================================
-   TABLET
+   UPDATED: EXTRA LARGE SCREENS (1600px - 2560px)
+   Content ni center lo unchi, logo/text/buttons penchanu
 ========================================= */
 
-@media (max-width: 900px) {
+@media (min-width: 1600px) {
+
+  :root {
+    --hdr-h: 100px;
+  }
+
+  .hyper-header {
+    /* content max 1700px, migatha space renditiki saman ga */
+    padding: 0 max(5%, calc((100% - 1700px) / 2));
+  }
+
+  .header-logo img {
+    width: 250px;
+  }
+
+  .header-nav {
+    gap: 42px;
+  }
+
+  .header-nav > a,
+  .dropdown-trigger {
+    font-size: 17px;
+  }
+
+  .dropdown-menu a {
+    font-size: 16px;
+  }
+
+  .theme-toggle {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1920px) {
+
+  :root {
+    --hdr-h: 110px;
+  }
+
+  .hyper-header {
+    padding: 0 max(5%, calc((100% - 1800px) / 2));
+  }
+
+  .header-logo img {
+    width: 280px;
+  }
+
+  .header-nav {
+    gap: 48px;
+  }
+
+  .header-nav > a,
+  .dropdown-trigger {
+    font-size: 18px;
+  }
+
+  .dropdown-menu a {
+    font-size: 17px;
+  }
+
+  .theme-toggle {
+    font-size: 16px;
+    padding: 11px 20px;
+  }
+
+  .header-nav .header-contact-btn {
+    padding: 15px 28px;
+  }
+}
+
+@media (min-width: 2300px) {
+
+  :root {
+    --hdr-h: 120px;
+  }
+
+  .hyper-header {
+    padding: 0 max(5%, calc((100% - 2000px) / 2));
+  }
+
+  .header-logo img {
+    width: 310px;
+  }
+
+  .header-nav > a,
+  .dropdown-trigger {
+    font-size: 20px;
+  }
+
+  .dropdown-menu a {
+    font-size: 18px;
+  }
+
+  .theme-toggle {
+    font-size: 17px;
+  }
+}
+
+/* =========================================
+   TABLET / SMALL LAPTOP (901px - 1100px)
+   UPDATED: pata "max-width: 900px" block ikkada marchanu.
+   Mundu 768px lo nav items overflow ayyevi, ippudu
+   ee range lo desktop nav tight ga fit avthundi.
+========================================= */
+
+@media (max-width: 1100px) {
+
+  :root {
+    --hdr-h: 80px;
+  }
 
   .hyper-header {
     padding: 0 4%;
-    height: 80px;
   }
 
   .header-logo img {
@@ -351,17 +472,35 @@
   .dropdown-trigger {
     font-size: 14px;
   }
+
+  .theme-toggle {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .header-nav .header-contact-btn {
+    padding: 11px 18px;
+  }
 }
 
 /* =========================================
-   MOBILE SLIDE MENU
+   MOBILE SLIDE MENU  (900px and below)
+   UPDATED: 700px -> 900px. 768px (iPad portrait)
+   lo ippudu hamburger menu vasthundi.
 ========================================= */
 
-@media (max-width: 700px) {
+@media (max-width: 900px) {
+
+  :root {
+    --hdr-h: 75px;
+  }
 
   .hyper-header {
-    height: 75px;
     padding: 0 5%;
+
+    /* UPDATED: scroll chesinappudu kuda header & menu align ga undali */
+    position: sticky;
+    top: 0;
   }
 
   .header-logo img {
@@ -371,7 +510,9 @@
   /* MENU ICON */
 
   .menu-toggle {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     position: relative;
     z-index: 1004;
@@ -379,6 +520,8 @@
     font-size: 28px;
     color: var(--hdr-accent);
 
+    min-width: 44px;                  /* UPDATED: touch target */
+    min-height: 44px;
     padding: 5px;
     line-height: 1;
 
@@ -392,15 +535,15 @@
 
     position: fixed;
 
-    top: 75px;
+    top: var(--hdr-h);                /* UPDATED */
     right: 0;
     left: auto;
 
     width: 80%;
-    max-width: 320px;
+    max-width: 340px;
 
-    height: calc(100vh - 75px);
-    height: calc(100dvh - 75px);
+    height: calc(100vh - var(--hdr-h));
+    height: calc(100dvh - var(--hdr-h));
 
     background: var(--panel-bg);
 
@@ -495,6 +638,7 @@
   .theme-toggle {
     width: 100%;
     padding: 14px;
+    font-size: 14px;
   }
 
   /* CONTACT BUTTON */
@@ -514,12 +658,12 @@
   .menu-overlay {
     position: fixed;
 
-    top: 75px;
+    top: var(--hdr-h);                /* UPDATED */
     left: 0;
 
     width: 100%;
-    height: calc(100vh - 75px);
-    height: calc(100dvh - 75px);
+    height: calc(100vh - var(--hdr-h));
+    height: calc(100dvh - var(--hdr-h));
 
     border: none;
     padding: 0;
@@ -562,22 +706,118 @@
 }
 
 /* =========================================
-   SMALL MOBILE
+   PHONES (480px and below)  -- UPDATED: kotha
 ========================================= */
 
-@media (max-width: 380px) {
+@media (max-width: 480px) {
+
+  .hyper-header {
+    padding: 0 4%;
+  }
 
   .header-logo img {
-    width: 150px;
+    width: 155px;
   }
 
   .header-nav {
     width: 85%;
     padding: 30px 22px;
+    gap: 24px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE (380px and below)
+========================================= */
+
+@media (max-width: 380px) {
+
+  .header-logo img {
+    width: 140px;
+  }
+
+  .header-nav {
+    width: 88%;
+    padding: 28px 20px;
   }
 
   .menu-toggle {
     font-size: 26px;
+  }
+}
+
+/* =========================================
+   VERY SMALL (320px and below)  -- UPDATED: kotha
+========================================= */
+
+@media (max-width: 320px) {
+
+  .hyper-header {
+    padding: 0 3%;
+    gap: 6px;
+  }
+
+  .header-logo img {
+    width: 120px;
+  }
+
+  .header-nav {
+    width: 90%;
+    padding: 24px 18px;
+    gap: 22px;
+  }
+
+  .header-nav > a,
+  .dropdown-trigger {
+    font-size: 16px;
+  }
+
+  .dropdown-menu a {
+    font-size: 14px;
+  }
+
+  .menu-toggle {
+    font-size: 24px;
+    min-width: 40px;
+  }
+
+  .chat-fab {
+    right: 10px;
+    bottom: 10px;
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* =========================================
+   EXTREMELY SMALL (280px and below)  -- UPDATED: kotha
+   Galaxy Fold laanti devices (250px - 280px)
+========================================= */
+
+@media (max-width: 280px) {
+
+  .header-logo img {
+    width: 100px;
+  }
+
+  .header-nav {
+    width: 92%;
+    padding: 20px 14px;
+  }
+
+  .header-nav > a,
+  .dropdown-trigger {
+    font-size: 15px;
+  }
+
+  .theme-toggle {
+    font-size: 13px;
+    padding: 12px 8px;
+  }
+
+  .header-nav .header-contact-btn {
+    padding: 13px 12px;
+    font-size: 14px;
   }
 }
 

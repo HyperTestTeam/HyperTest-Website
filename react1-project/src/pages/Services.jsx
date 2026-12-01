@@ -141,7 +141,7 @@ function Services() {
         {/* TALK TO US BUTTON */}
         <div className="services-footer">
 
-          <Link to="/contact">
+          <Link to="/careers" className="services-contact-button">
 
             TALK TO US
           </Link>

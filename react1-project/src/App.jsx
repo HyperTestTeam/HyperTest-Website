@@ -718,7 +718,7 @@ function Home() {
                     HyperTest understood our business requirements and provided
                     practical solutions to support our goals. 🚀
                   </p>
-                  <b>Verified Rahul Sharma</b>
+                  <b>Verified By Rahul Sharma</b>
                   <small>Business Owner · Organization</small>
                 </article>
 
@@ -728,7 +728,7 @@ function Home() {
                     The team maintained clear communication and showed
                     commitment throughout our project. 🤝
                   </p>
-                  <b>Verified Ananya Reddy</b>
+                  <b>Verified By Ananya Reddy</b>
                   <small>Project Manager · Organization</small>
                 </article>
 
@@ -738,7 +738,7 @@ function Home() {
                     We appreciated their professional approach, attention
                     to detail and focus on delivering quality work. ⭐
                   </p>
-                  <b>Verified Arjun Mehta</b>
+                  <b>Verified By Arjun Mehta</b>
                   <small>Startup Founder · Organization</small>
                 </article>
 
@@ -748,7 +748,7 @@ function Home() {
                     HyperTest made the project process smooth with a
                     collaborative approach and helpful support. 💙
                   </p>
-                  <b>Verified Karthik Varma</b>
+                  <b>Verified By Karthik Varma</b>
                   <small>Technology Consultant · Organization</small>
                 </article>
 
@@ -756,28 +756,28 @@ function Home() {
                 <article className="quote" aria-hidden="true">
                   <div className="stars">★★★★★</div>
                   <p>HyperTest understood our business requirements and provided practical solutions to support our goals. 🚀</p>
-                  <b>Verified Sravanthi Sharma</b>
+                  <b>Verified By Sravanthi Sharma</b>
                   <small>Business Owner · Organization</small>
                 </article>
 
                 <article className="quote" aria-hidden="true">
                   <div className="stars">★★★★★</div>
                   <p>The team maintained clear communication and showed commitment throughout our project. 🤝</p>
-                  <b>Verified Nikhil Chowdary</b>
+                  <b>Verified By Nikhil Chowdary</b>
                   <small>Project Manager · Organization</small>
                 </article>
 
                 <article className="quote" aria-hidden="true">
                   <div className="stars">★★★★★</div>
                   <p>We appreciated their professional approach, attention to detail and focus on delivering quality work. ⭐</p>
-                  <b>Verified Priya Reddy</b>
+                  <b>Verified By Priya Reddy</b>
                   <small>Startup Founder · Organization</small>
                 </article>
 
                 <article className="quote" aria-hidden="true">
                   <div className="stars">★★★★★</div>
                   <p>HyperTest made the project process smooth with a collaborative approach and helpful support. 💙</p>
-                  <b>Verified Sandeep Sharma</b>
+                  <b>Verified By Sandeep Sharma</b>
                   <small>Technology Consultant · Organization</small>
                 </article>
 

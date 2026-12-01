@@ -1,7 +1,5 @@
-
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { apiUrl } from "../api";
 import "./Apply.css";
 
 function Apply() {
@@ -12,6 +10,8 @@ function Apply() {
   const normalizedPosition = selectedPosition.toLowerCase().replace(/-/g, " ");
 
   const isInternalHiring = normalizedPosition === "internal hiring";
+  const isCareerProgression =
+  normalizedPosition === "career progression";
 
   const applicationTitle = isInternalHiring
     ? "Internal Hiring Application"
@@ -40,14 +40,18 @@ function Apply() {
 
     let updatedValue = value;
 
-    // Full Name, Current Role and College:
-    // Only alphabets and spaces
+    // Full Name, Current Role and College: alphabets and spaces
     if (
       name === "fullName" ||
       name === "currentRole" ||
       name === "college"
     ) {
       updatedValue = value.replace(/[^A-Za-z\s]/g, "");
+    }
+
+    // Employee ID: alphanumeric only
+    if (name === "employeeId") {
+      updatedValue = value.replace(/[^A-Za-z0-9]/g, "");
     }
 
     // Email: first character alphabet and Gmail.com or gm.co
@@ -135,21 +139,23 @@ function Apply() {
         "Name must contain only alphabets and spaces.";
     }
 
-    // Employee ID - Employment and Internal Hiring
+    // Employee ID - Career Progression, Employment and Internal Hiring
     if (
+      isCareerProgression ||
       isInternalHiring ||
       normalizedPosition === "employment"
     ) {
-      if (!formData.employeeId.trim()) {
-        newErrors.employeeId = "Employee ID is required.";
+      if (!/^[A-Za-z0-9]+$/.test(formData.employeeId.trim())) {
+        newErrors.employeeId =
+          "Employee ID must contain only letters and numbers.";
       }
     }
 
-    // Current Role - Employment only
-    if (normalizedPosition === "employment") {
-      if (!nameRegex.test(formData.currentRole.trim())) {
+    // Current Role - Career Progression and Employment
+    if (isCareerProgression || normalizedPosition === "employment") {
+      if (!/^[A-Za-z]+$/.test(formData.currentRole.trim())) {
         newErrors.currentRole =
-          "Current Role must contain only alphabets and spaces.";
+          "Current Position must contain only alphabets.";
       }
     }
 
@@ -251,7 +257,7 @@ function Apply() {
 
     try {
       const response = await fetch(
-        apiUrl("/api/careers/submit/"),
+        "http://127.0.0.1:8000/api/careers/submit/",
         {
           method: "POST",
           body: data,
@@ -353,7 +359,8 @@ function Apply() {
             </div>
 
             {/* Employee ID - Internal Hiring */}
-            {(normalizedPosition === "employment" ||
+            {(isCareerProgression ||
+              normalizedPosition === "employment" ||
               isInternalHiring) && (
               <div className="apply-form-group">
                 <label htmlFor="employeeId">
@@ -379,17 +386,18 @@ function Apply() {
             )}
 
             {/* Current Role - Employment only */}
-            {normalizedPosition === "employment" && (
+            {(isCareerProgression ||
+              normalizedPosition === "employment") && (
               <div className="apply-form-group">
                 <label htmlFor="currentRole">
-                  Current Role
+                  Current Position
                 </label>
 
                 <input
                   type="text"
                   id="currentRole"
                   name="currentRole"
-                  placeholder="Enter your current role"
+                  placeholder="Enter your current position"
                   value={formData.currentRole}
                   onChange={handleChange}
                   required

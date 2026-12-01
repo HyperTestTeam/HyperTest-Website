@@ -7,7 +7,7 @@
   position: fixed;
   right: 25px;
   bottom: 25px;
-  z-index: 9999;
+  z-index: 2147483000; /* UPDATED: navbar kanna paina undali */
   font-family: "DM Sans", Arial, sans-serif;
 }
 
@@ -75,8 +75,10 @@
   bottom: 110px;
 
   width: 375px;
+  max-width: calc(100vw - 30px);           /* UPDATED */
   height: 540px;
-  max-height: calc(100vh - 150px);
+  max-height: calc(100vh - 150px);         /* fallback */
+  max-height: calc(100dvh - 150px);        /* UPDATED: mobile browsers ki correct */
 
   background: #ffffff;
   border: 1px solid #e1edf1;
@@ -164,27 +166,61 @@
   box-shadow: 0 0 10px rgba(56, 230, 165, 0.7);
 }
 
-.chat-header-close {
+/* =========================================
+   UPDATED: CHAT HEADER CLOSE BUTTON (FIX)
+   Anni screen sizes lo X eppudu white ga undali.
+   Pata .chat-header-close and :hover blocks
+   ni teesi, ee block petanu.
+========================================= */
+
+.chat-window .chat-header .chat-header-close {
   width: 34px;
   height: 34px;
+  flex-shrink: 0;
+  padding: 0;
 
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
 
   font-size: 24px;
   line-height: 1;
 
   cursor: pointer;
-  transition: 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
-.chat-header-close:hover {
-  background: #20bcd0;
-  border-color: #20bcd0;
-  transform: rotate(90deg);
+/* X icon svg unte adi kuda white */
+.chat-window .chat-header .chat-header-close svg {
+  stroke: currentColor;
+  color: #ffffff;
+}
+
+/* Hover kevalam mouse unna devices (desktop) lo matrame.
+   Mobile lo tap chesina tarvata cyan ga stuck avvadu. */
+@media (hover: hover) and (pointer: fine) {
+  .chat-window .chat-header .chat-header-close:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #ffffff !important;
+    transform: rotate(90deg);
+  }
+}
+
+/* Tap / focus appudu kuda white X */
+.chat-window .chat-header .chat-header-close:active,
+.chat-window .chat-header .chat-header-close:focus,
+.chat-window .chat-header .chat-header-close:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #ffffff !important;
+  outline: none;
 }
 
 /* =========================================
@@ -198,6 +234,8 @@
   padding: 18px 15px;
 
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch; /* UPDATED */
+  overscroll-behavior: contain;      /* UPDATED */
 
   background: #f4f9fb;
 
@@ -565,6 +603,11 @@
     font-size: 8px;
   }
 
+  /* UPDATED: iPhone lo type chesthunnappudu auto-zoom avvakunda */
+  .chat-input input {
+    font-size: 16px;
+  }
+
 }
 
 @media (max-width: 350px) {
@@ -866,5 +909,79 @@
   .chat-service-option {
     justify-content: flex-start;
     text-align: left;
+  }
+}
+
+/* ============================================
+   UPDATED: 768px FIX (KEEP THIS AT THE VERY END)
+   Idi last lo undali, appude paina unna
+   450-770px rules ni override chesthundi.
+============================================ */
+
+@media (max-width: 768px) {
+
+  .chatbot {
+    right: 20px;
+    bottom: 20px;
+  }
+
+  .chat-toggle {
+    width: 80px;
+    height: 80px;
+  }
+
+  .chat-window {
+    right: 0;
+    bottom: 100px;
+
+    width: calc(100vw - 40px);
+    max-width: 420px;
+
+    height: 540px;
+    max-height: calc(100vh - 125px);   /* fallback */
+    max-height: calc(100dvh - 125px);  /* window screen lo ki fit, navbar venaka dhaagadu */
+  }
+
+  .chat-header {
+    min-height: 82px;
+  }
+
+  .chat-input input {
+    font-size: 16px;
+  }
+}
+
+/* Small phones: 768px block kanna chinna values kavali */
+@media (max-width: 480px) {
+
+  .chatbot {
+    right: 15px;
+    bottom: 15px;
+  }
+
+  .chat-toggle {
+    width: 75px;
+    height: 75px;
+  }
+
+  .chat-window {
+    width: calc(100vw - 30px);
+    max-width: 375px;
+    bottom: 90px;
+    max-height: calc(100vh - 115px);
+    max-height: calc(100dvh - 115px);
+  }
+}
+
+@media (max-width: 350px) {
+
+  .chatbot {
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .chat-window {
+    width: calc(100vw - 20px);
+    bottom: 85px;
   }
 }
